@@ -1,0 +1,43 @@
+name: Verify Quantum Marginal & Monogamy Geometry
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lean4-and-sympy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build and Audit Standalone Zero-Mathlib Lean 4.36.0 Proofs
+        working-directory: lean
+        run: |
+          lake build QuantumMarginalMonogamy
+          lake env lean -DwarningAsError=true AuditAxioms.lean > audit.out 2>&1
+          cat audit.out
+          if grep -qE "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler" audit.out; then
+            echo "FORBIDDEN AXIOM DETECTED"
+            exit 1
+          fi
+          COUNT=$(grep -c "depends on axioms:" audit.out)
+          echo "LEAN_AXIOM_COUNT=$COUNT"
+          test "$COUNT" -eq 26
+
+      - name: Setup Python and Run Zero-Float SymPy Verification Suite
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install SymPy and Pytest
+        run: pip install sympy pytest
+
+      - name: Execute AST-Audited Zero-Float Pytest Suite
+        run: pytest -v tests/test_quantum_marginal_monogamy.py

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    affiliation: "Independent Researcher, Östersund, Sweden"
+title: "Exact Multipartite Quantum Marginal, Shadow-Inequality, and Entanglement-Monogamy Geometry"
+version: "1.0.0"
+date-released: "2026-12-07"
+license: "MIT"
+repository-code: "https://github.com/lluiseriksson/quantum-marginal-monogamy-geometry"
+keywords:
+  - quantum marginal problem
+  - entanglement monogamy
+  - three-tangle
+  - shadow inequalities
+  - Tsallis-2 entropy
+  - Lean 4 formal verification
