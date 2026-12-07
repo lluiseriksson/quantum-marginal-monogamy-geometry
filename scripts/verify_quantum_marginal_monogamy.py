@@ -271,13 +271,21 @@ def verify_theorem_2_1() -> dict[str, str]:
     assert simplify(expand(QC_sym - 4 * l0**2 * (l2**2 + l4**2) - 4 * Delta_sym)) == 0
     assert simplify(three_tangle_cayley(ket_acin) - 4 * l0**2 * l4**2) == 0
 
-    # Symbolic Heron-Higuchi-Sudbery identity & discriminant factorization
+    # Symbolic Heron-Higuchi-Sudbery identity & rationalized quadratic-discriminant factorization
     lA, lB, lC, tau = sp.symbols("lA lB lC tau", real=True)
     rA_s, rB_s, rC_s = 1 - 2 * lA, 1 - 2 * lB, 1 - 2 * lC
     qA_s, qB_s, qC_s = 4 * lA * (1 - lA), 4 * lB * (1 - lB), 4 * lC * (1 - lC)
+    L_s = qB_s + qC_s - qA_s
     heron_lhs = 16 * (lA + lB - lC) * (lA + lC - lB) * (lB + lC - lA) * (2 - lA - lB - lC)
-    heron_rhs = (qB_s + qC_s - qA_s) ** 2 - 4 * (rA_s - rB_s * rC_s) ** 2
+    heron_rhs = L_s**2 - 4 * (rA_s - rB_s * rC_s) ** 2
     assert expand(heron_lhs - heron_rhs) == 0
+    u_s = (qA_s + qC_s - qB_s - tau) / 8
+    v_s = (qA_s + qB_s - qC_s - tau) / 8
+    D_s = (L_s - tau) / 8
+    t_s = tau / 4
+    disc_lhs = expand((4 * u_s * v_s + qA_s * D_s - rA_s**2 * t_s) ** 2 - 16 * u_s * v_s * D_s)
+    disc_rhs = expand(Rational(1, 256) * (heron_rhs - tau**2) * (heron_rhs - 16 * rA_s * rB_s * rC_s - tau**2))
+    assert expand(disc_lhs - disc_rhs) == 0
 
     # (b) Exact Regime I attaining state: (lA, lB, lC) = (1/4, 1/5, 1/10)
     # rA = 1/2, rB = 3/5, rC = 4/5 => rA = 1/2 >= rB*rC = 12/25!
@@ -625,6 +633,15 @@ def verify_theorem_4_1() -> dict[str, str]:
         dm = sp.Integer(dv**m)
         assert simplify(dm / (dm - 1) * (1 - pm_lb) - em_ub) == 0
 
+    # Verify Remark 4.2: averaged (S_r, W_j, T_k) constraints remain feasible at AME(7,2) point P_k = 2^{-k} (k<=3)
+    A_7_ame = [sp.Integer(1)] + [Rational(math.comb(7, k), 2**k) for k in range(1, 4)]
+    for r in range(1, 8):
+        assert krawtchouk_shadow_poly(7, r, A_7_ame) >= 0
+    for j in range(1, 8):
+        assert weyl_enumerator_poly(7, j, sp.Integer(2), A_7_ame) >= 0
+    for k in range(1, 4):
+        assert 2**k * A_7_ame[k] - math.comb(7, k) == 0
+
     return {
         "HS4_P2": str(P2_hs4),
         "n8_d2_P4_lb": "3/35",
@@ -640,15 +657,9 @@ def verify_theorem_4_1() -> dict[str, str]:
 def verify_theorem_5_1() -> dict[str, str]:
     """
     Verify Theorem 5.1 directly via explicit two-copy swap-projector operators on
-    (C^2 x C^2)^{otimes 2} and (C^2 x C^3)^{otimes 2}, plus exact piecewise (P1, P2) crossover
-    and Scott E_k-vs.-E_1 hierarchy.
+    (C^2 x C^2)^{otimes 2} and (C^2 x C^3)^{otimes 2}, pure qubit-qutrit-qubit conservation,
+    exact piecewise (P_1, P_2) crossover P_1* = (d+1)/(2d), and Scott E_k-vs.-E_1 hierarchy.
     """
-    # Explicit mixed state on C^2 x C^3 (qubit-qutrit!)
-    ket1 = Matrix([Rational(1, 2), 0, 0, 0, sqrt(3) / 2, 0])  # |00>/2 + sqrt(3)/2 |11>
-    ket2 = Matrix([0, Rational(1, 3), 0, 0, 0, sqrt(8) / 3])  # |01>/3 + sqrt(8)/3 |12>
-    rho_23 = Rational(2, 5) * (ket1 * ket1.H) + Rational(3, 5) * (ket2 * ket2.H)
-    assert simplify(rho_23.trace() - 1) == 0
-
     F2 = swap_operator(2)
     F3 = swap_operator(3)
     I2_sq = sp.eye(4)
@@ -657,6 +668,29 @@ def verify_theorem_5_1() -> dict[str, str]:
     Psym2 = Rational(1, 2) * (I2_sq + F2)
     Pasym3 = Rational(1, 2) * (I3_sq - F3)
     Psym3 = Rational(1, 2) * (I3_sq + F3)
+
+    # (a1) Explicit mixed state on C^2 x C^2 (qubit-qubit)
+    q_ket1 = Matrix([Rational(3, 5), 0, 0, Rational(4, 5)])
+    q_ket2 = Matrix([0, Rational(1, 2), sqrt(3) / 2, 0])
+    rho_22 = Rational(1, 2) * (q_ket1 * q_ket1.H) + Rational(1, 2) * (q_ket2 * q_ket2.H)
+    assert simplify(rho_22.trace() - 1) == 0
+    rho_22_sq = sp.kronecker_product(rho_22, rho_22)
+    tr_sub_22 = simplify((rho_22_sq * two_copy_operator([2 * Pasym2, 2 * Pasym2], [2, 2])).trace())
+    tr_al1_22 = simplify((rho_22_sq * two_copy_operator([2 * Pasym2, 2 * Psym2], [2, 2])).trace())
+    tr_al2_22 = simplify((rho_22_sq * two_copy_operator([2 * Psym2, 2 * Pasym2], [2, 2])).trace())
+    S2A_22 = simplify(1 - purity(partial_trace_rho(rho_22, [2, 2], [0])))
+    S2B_22 = simplify(1 - purity(partial_trace_rho(rho_22, [2, 2], [1])))
+    S2AB_22 = simplify(1 - purity(rho_22))
+    assert simplify(tr_sub_22 - (S2A_22 + S2B_22 - S2AB_22)) == 0
+    assert simplify(tr_al1_22 - (S2AB_22 + S2A_22 - S2B_22)) == 0
+    assert simplify(tr_al2_22 - (S2AB_22 + S2B_22 - S2A_22)) == 0
+    assert tr_sub_22 >= 0 and tr_al1_22 >= 0 and tr_al2_22 >= 0
+
+    # (a2) Explicit mixed state on C^2 x C^3 (qubit-qutrit)
+    ket1 = Matrix([Rational(1, 2), 0, 0, 0, sqrt(3) / 2, 0])
+    ket2 = Matrix([0, Rational(1, 3), 0, 0, 0, sqrt(8) / 3])
+    rho_23 = Rational(2, 5) * (ket1 * ket1.H) + Rational(3, 5) * (ket2 * ket2.H)
+    assert simplify(rho_23.trace() - 1) == 0
 
     rho_sq = sp.kronecker_product(rho_23, rho_23)
     op_sub = two_copy_operator([2 * Pasym2, 2 * Pasym3], [2, 3])
@@ -678,12 +712,12 @@ def verify_theorem_5_1() -> dict[str, str]:
     assert simplify(tr_al2 - (S2AB + S2B - S2A)) == 0
     assert tr_sub >= 0 and tr_al1 >= 0 and tr_al2 >= 0
 
-    # Piecewise (P_1, P_2) purity envelope crossover P_1* = (d + 1)/(2*d)
+    # (b) Piecewise (P_1, P_2) purity envelope crossover P_1* = (d + 1)/(2*d)
     d_s, P1_s = sp.symbols("d P1", positive=True)
     diff_env = factor((2 * P1_s - 1) - (2 * d_s * P1_s - 1) / d_s**2)
     assert simplify(diff_env - (d_s - 1) * (2 * d_s * P1_s - d_s - 1) / d_s**2) == 0
 
-    # Check exact pure-tripartite qubit-qutrit-qubit conservation I_2(A:B)+I_2(A:C) = 2*S_2(A)
+    # (c) Pure-tripartite qubit-qutrit-qubit conservation I_2(A:B)+I_2(A:C) = 2*S_2(A)
     ket_232 = sp.zeros(12, 1)
     ket_232[0, 0] = Rational(1, 2)
     ket_232[5, 0] = Rational(1, 2)
@@ -698,7 +732,19 @@ def verify_theorem_5_1() -> dict[str, str]:
     I2_AC = (1 - pA_t) + (1 - pC_t) - (1 - pAC_t)
     assert simplify(I2_AB + I2_AC - 2 * (1 - pA_t)) == 0
 
+    # (d) Scott E_k-vs.-E_1 hierarchy check on explicit 4-qubit states |W_4> and |D_4^2> (k=2, d=2: E_2 <= (4/3)*E_1)
+    for ket4 in [dicke_ket(4, 1), dicke_ket(4, 2)]:
+        P1_4 = simplify(sum(purity(partial_trace_ket(ket4, [2, 2, 2, 2], [i])) for i in range(4)) / 4)
+        P2_4 = simplify(
+            sum(purity(partial_trace_ket(ket4, [2, 2, 2, 2], [i, j])) for i in range(4) for j in range(i + 1, 4))
+            / 6
+        )
+        E1_4 = simplify(2 * (1 - P1_4))
+        E2_4 = simplify(Rational(4, 3) * (1 - P2_4))
+        assert simplify(Rational(4, 3) * E1_4 - E2_4) >= 0
+
     return {
+        "qubit_qubit_I2": str(tr_sub_22),
         "qubit_qutrit_I2": str(tr_sub),
         "qubit_qutrit_AL1": str(tr_al1),
         "qubit_qutrit_AL2": str(tr_al2),
@@ -723,14 +769,16 @@ def tripartite_purities(rho: Matrix, dims: list[int]) -> dict[str, sp.Expr]:
 
 def verify_theorem_6_1() -> dict[str, str]:
     """
-    Verify Theorem 6.1 directly via explicit 3-qubit and 3-qutrit density matrices AND
-    explicit 64 x 64 two-copy swap-projector operator traces on (C^2 x C^2 x C^2)^{otimes 2}:
+    Verify Theorem 6.1 directly via explicit 3-qubit, asymmetric qubit-qutrit-qubit, and
+    3-qutrit density matrices AND explicit 64 x 64 two-copy swap-projector operator traces on
+    (C^2 x C^2 x C^2)^{otimes 2}:
     (a) Exact operator identities I_3^(2) = 8*Tr(rho^{otimes 2} P_asym^A P_asym^B P_asym^C) and
         Delta_SSA(A:C|B) = 4*Tr(rho^{otimes 2} F_B P_asym^A P_asym^C) = I_2(A:C) - I_3^(2);
     (b) Exact purification symmetry I_3^(2)(rho_ABC) = (1/2)*S_4(|psi>_{ABCD}) on |HS_4> (=0) and |GHZ_4> (=1/2);
-    (c) Strict nonnegativity Delta_SSA > 0 on a B|AC-separable mixed state with maximally entangled AC terms;
-    (d) Exact saturation I_3^(2) = 2*I_2(A:C) and Delta_SSA = -(1/2)*I_3^(2) = -(1 - 1/d)^2 on
-        |Phi^+_d>_{AB}<Phi^+_d| otimes I_C/d for both d = 2 (-1/4) and d = 3 (-4/9).
+    (c) Exact 4-term separable double-sum identity and strict nonnegativity Delta_SSA = 5/9 > 0
+        on a B|AC-separable mixed state with maximally entangled AC terms;
+    (d) Exact saturation I_3^(2) = 2*I_2(A:C) and Delta_SSA = -(1/2)*I_3^(2) = -(1 - 1/r)*(1 - 1/d_C)
+        on |Phi^+_r>_{AB}<Phi^+_r| otimes I_C/d_C for d=(2,2,2), asymmetric (2,3,2) with r=2, and (3,3,3).
     """
     F2 = swap_operator(2)
     I2_sq = sp.eye(4)
@@ -777,8 +825,21 @@ def verify_theorem_6_1() -> dict[str, str]:
     assert simplify((rho_sep_sq * op_SSA).trace() - SSA_sep) == 0
     assert I3_sep >= 0
     assert SSA_sep > 0  # Strictly nonnegative on B|AC-separable state despite maximally entangled AC!
-    # Also verify exact product-overlap formula matches SSA_sep
-    assert simplify((projB0 * projBp).trace() - Rational(1, 2)) == 0
+    # Verify exact 4-term separable double-sum identity (Eq. sep-proof) matches SSA_sep identically
+    weights_sep = [Rational(1, 3), Rational(2, 3)]
+    sigB_list = [projB0, projBp]
+    phi_p = Matrix([1 / sqrt(2), 0, 0, 1 / sqrt(2)])
+    psi_m = Matrix([0, 1 / sqrt(2), -1 / sqrt(2), 0])
+    tauAC_list = [phi_p * phi_p.H, psi_m * psi_m.H]
+    op_AC_asym = two_copy_operator([Pasym2, Pasym2], [2, 2])
+    double_sum = sp.Integer(0)
+    for k in range(2):
+        for l in range(2):
+            ovB = simplify((sigB_list[k] * sigB_list[l]).trace())
+            asAC = simplify((sp.kronecker_product(tauAC_list[k], tauAC_list[l]) * op_AC_asym).trace())
+            assert ovB >= 0 and asAC >= 0
+            double_sum += 4 * weights_sep[k] * weights_sep[l] * ovB * asAC
+    assert simplify(double_sum - SSA_sep) == 0
 
     # State 3: Exact purification symmetry on |HS_4> (I_3^(2) = 0) and |GHZ_4> (I_3^(2) = 1/2)
     omega = Rational(-1, 2) + I * sqrt(3) / 2
@@ -817,9 +878,24 @@ def verify_theorem_6_1() -> dict[str, str]:
     assert SSA_3 == Rational(-4, 9)
     assert I3_3 == 2 * I2_AC_3 and SSA_3 == -Rational(1, 2) * I3_3
 
+    # State 5: Asymmetric rank-deficient saturating state on C^2 x C^3 x C^2 (r = min(2,3) = 2, d_C = 2)
+    phi_23 = sp.zeros(6, 1)
+    phi_23[0, 0] = 1 / sqrt(2)   # |0>_A |0>_B
+    phi_23[4, 0] = 1 / sqrt(2)   # |1>_A |1>_B (index 1*3 + 1 = 4)
+    rho_asym_232 = sp.kronecker_product(phi_23 * phi_23.H, sp.eye(2) * Rational(1, 2))
+    p_as = tripartite_purities(rho_asym_232, [2, 3, 2])
+    I2_AC_as = simplify(1 - p_as["A"] - p_as["C"] + p_as["AC"])
+    I3_as = simplify(1 - p_as["A"] - p_as["B"] - p_as["C"] + p_as["AB"] + p_as["AC"] + p_as["BC"] - p_as["ABC"])
+    SSA_as = simplify(p_as["B"] + p_as["ABC"] - p_as["AB"] - p_as["BC"])
+    assert I2_AC_as == Rational(1, 4)
+    assert I3_as == Rational(1, 2)
+    assert SSA_as == Rational(-1, 4)
+    assert I3_as == 2 * I2_AC_as and SSA_as == -Rational(1, 2) * I3_as
+
     return {
         "qubit_bell_mixed_SSA": str(SSA_1),
         "qutrit_bell_mixed_SSA": str(SSA_3),
+        "asymmetric_232_SSA": str(SSA_as),
         "B_AC_separable_SSA": str(SSA_sep),
         "HS4_reduced_I3": str(I3_hs),
     }

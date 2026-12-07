@@ -37,11 +37,16 @@ def test_theorem_4_1_unconditional_shadow_dual_certificates() -> None:
 
 def test_theorem_5_1_swap_shadow_tsallis2_triangle_and_envelope() -> None:
     res = vqmm.verify_theorem_5_1()
-    assert res["qubit_qutrit_I2"] != "0"
+    assert res["qubit_qutrit_I2"] == "83/225"
+    assert res["qubit_qutrit_AL1"] == "14/75"
+    assert res["qubit_qutrit_AL2"] == "58/75"
+    assert res["qubit_qubit_I2"] == "4179/10000"
 
 
 def test_theorem_6_1_tripartite_polygamy_purification_and_separability_witness() -> None:
     res = vqmm.verify_theorem_6_1()
     assert res["qubit_bell_mixed_SSA"] == "-1/4"
     assert res["qutrit_bell_mixed_SSA"] == "-4/9"
+    assert res["asymmetric_232_SSA"] == "-1/4"
+    assert res["B_AC_separable_SSA"] == "5/9"
     assert res["HS4_reduced_I3"] == "0"

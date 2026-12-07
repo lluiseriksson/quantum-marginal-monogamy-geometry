@@ -5,7 +5,7 @@ authors:
     given-names: "Lluis"
     affiliation: "Independent Researcher, Östersund, Sweden"
 title: "Exact Multipartite Quantum Marginal, Shadow-Inequality, and Entanglement-Monogamy Geometry"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-07"
 license: "MIT"
 repository-code: "https://github.com/lluiseriksson/quantum-marginal-monogamy-geometry"

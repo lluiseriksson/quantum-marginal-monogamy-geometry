@@ -51,7 +51,7 @@ We establish five exact, closed-form theorems unifying multipartite quantum marg
 
 \section{Introduction and Preliminaries}\label{sec:intro}
 
-The characterization of compatible reduced density matrices (the quantum marginal problem) and the structural constraints governing how entanglement can be distributed across multipartite systems (entanglement monogamy, polygamy, and shadow inequalities) lie at the algebraic heart of quantum information theory. Landmark milestones include the Coffman--Kundu--Wootters (CKW) three-qubit monogamy inequality and three-tangle~\cite{CKW2000}, its $n$-qubit extension by Osborne and Verstraete~\cite{OV2006}, the Gour--Meyer--Sanders concurrence-of-assistance polygamy duality~\cite{GMS2005}, the Higuchi--Sudbery--Szulc polygon characterization of pure $n$-qubit one-body spectra~\cite{HSS2003} and Klyachko's general marginal polytope~\cite{Klyachko2006}, the Meyer--Wallach and Scott families of polynomial entanglement measures~\cite{MW2002,Scott2004}, Rains's quantum shadow enumerators~\cite{Rains1999,Rains2000} and their modern applications to absolutely maximally entangled (AME) states~\cite{HS2000,HGS2017,HESG2018}, and the subadditivity and strong-subadditivity structure of Tsallis-$q$ entropies~\cite{Audenaert2007,PV2015}.
+The characterization of compatible reduced density matrices (the quantum marginal problem) and the structural constraints governing how entanglement can be distributed across multipartite systems (entanglement monogamy, polygamy, and shadow inequalities) lie at the algebraic heart of quantum information theory. Landmark milestones include the Coffman--Kundu--Wootters (CKW) three-qubit monogamy inequality and three-tangle~\cite{CKW2000}, its $n$-qubit extension by Osborne and Verstraete~\cite{OV2006}, the Gour--Meyer--Sanders concurrence-of-assistance polygamy duality~\cite{GMS2005}, the Higuchi--Sudbery--Szulc polygon characterization of pure $n$-qubit one-body spectra~\cite{HSS2003} and Klyachko's general marginal polytope~\cite{Klyachko2006}, the entanglement polygon inequalities for qubits and qudits~\cite{ZhuFei2015,QAE2018,YYL2022}, the Meyer--Wallach and Scott families of polynomial entanglement measures~\cite{MW2002,Scott2004}, Rains's quantum shadow enumerators~\cite{Rains1999,Rains2000} and their modern applications to absolutely maximally entangled (AME) states~\cite{HS2000,HGS2017,HESG2018}, and the subadditivity and strong-subadditivity structure of Tsallis-$q$ entropies~\cite{Audenaert2007,PV2015}.
 
 Despite this rich literature, five sharp structural questions remained either dispersed across disparate formalisms or unclosed in exact analytical form:
 \begin{enumerate}
@@ -62,7 +62,7 @@ Despite this rich literature, five sharp structural questions remained either di
     \item How do tripartite Tsallis-2 mutual information $I_2$, interaction information $I_3^{(2)}$, and strong subadditivity $\Delta_{\mathrm{SSA}}(A:C\vert B)$ behave on general mixed states in arbitrary finite dimensions, and which separability cuts forbid violations of Tsallis-2 strong subadditivity?
 \end{enumerate}
 
-The unifying theme of this paper is that all five questions are governed by a single two-copy algebraic object: the \emph{swap-shadow hierarchy} built from local symmetric and antisymmetric projectors $\Psym^{(j)} = \frac{1}{2}(\Id_j + \Swap_j)$ and $\Pasym^{(j)} = \frac{1}{2}(\Id_j - \Swap_j)$ on $(\mathbb{C}^{d_j})^{\otimes 2}$, paired with the Ac\'in canonical decomposition for three qubits~\cite{Acin2000}.
+The unifying theme of this paper is that all five questions are governed by a single two-copy algebraic object: the \emph{swap-shadow hierarchy} built from local symmetric and antisymmetric projectors $\Psym^{(j)} = \frac{1}{2}(\Id_j + \Swap_j)$ and $\Pasym^{(j)} = \frac{1}{2}(\Id_j - \Swap_j)$ on $(\mathbb{C}^{d_j})^{\otimes 2}$ (where throughout we write $\Id_j$ for the identity on $(\mathbb{C}^{d_j})^{\otimes 2}$ and suppress identity tensor factors on unaffected sites, e.g.\ $\Swap_A \equiv \Swap_A\otimes\Id_B$), paired with the Ac\'in canonical decomposition for three qubits~\cite{Acin2000}.
 
 \paragraph{Notation.}
 For a density matrix $\rho$ on a finite-dimensional Hilbert space $\mathcal{H}$, let $P(\rho) := \Tr(\rho^2)$ denote its purity and $S_2(\rho) := 1 - \Tr(\rho^2)$ its linear (Tsallis-2) entropy. For a single qubit $\rho_X$, let $\lambda_X \in [0,\frac{1}{2}]$ be its smaller eigenvalue, $r_X := 1 - 2\lambda_X \in [0,1]$ its Bloch vector length, and
@@ -112,7 +112,7 @@ Let $\ket{\psi}_{ABC}\in(\mathbb{C}^2)^{\otimes 3}$ be any pure three-qubit stat
     \begin{equation}\label{eq:heron-factor}
         H^2 = 16(\lambda_A + \lambda_B - \lambda_C)(\lambda_A + \lambda_C - \lambda_B)(\lambda_B + \lambda_C - \lambda_A)(2 - \lambda_A - \lambda_B - \lambda_C).
     \end{equation}
-    The two regimes meet $C^1$-smoothly across the product-Bloch surface $r_A = r_B r_C$ (equivalently $Q_A = Q_B + Q_C - Q_B Q_C$). In Regime~I, equality $\tau_3 = L$ is attained with $C_{BC} = 0$; in Regime~II, every compatible pure state must carry strictly positive pairwise entanglement $C_{BC}^2 \ge \frac{1}{2}(L - H) > 0$, and equality $\tau_3 = H$ is attained by an explicit closed-form Ac\'in canonical state.
+    The two regimes meet $C^1$-smoothly across the relative interior $L > 0$ ($\lambda_C > 0$) of the product-Bloch surface $r_A = r_B r_C$ (equivalently $Q_A = Q_B + Q_C - Q_B Q_C$), and continuously ($C^0$) along the degenerate boundary edge $\lambda_C = 0, \lambda_A = \lambda_B$ where $L = H = 0$. In Regime~I, equality $\tau_3 = L$ is attained with $C_{BC} = 0$; in Regime~II, every compatible pure state must carry strictly positive pairwise entanglement $C_{BC}^2 \ge \frac{1}{2}(L - H) > 0$, and equality $\tau_3 = H$ is attained by an explicit closed-form Ac\'in canonical state.
 \end{enumerate}
 \end{theorem}
 
@@ -129,17 +129,17 @@ Direct computation of the three $2\times 2$ marginals and the Cayley hyperdeterm
 \end{equation}
 Hence $u = \frac{Q_A+Q_C-Q_B-\tau_3}{8}$, $v = \frac{Q_A+Q_B-Q_C-\tau_3}{8}$, and $D = \frac{L-\tau_3}{8} = \frac{1}{4}C_{BC}^2 \ge 0$, which immediately gives the universal upper bound $\tau_3 \le L$ (\code{three_qubit_acin_marginal_and_polygon_identities}).
 
-\emph{Regime I ($r_A \ge r_B r_C$).} If $L = 0$, then $\tau_3 = 0 = L$ trivially (e.g.\ product or $W$-boundary state). If $L > 0$, observe that
+\emph{Regime I ($r_A \ge r_B r_C$).} If $L = 0$, then $\tau_3 = 0 = L$ trivially (e.g.\ product or $W$-boundary state). If $L > 0$, then necessarily $\lambda_C > 0$ (since $\lambda_C = 0$ forces $\lambda_A = \lambda_B$ on $\mathcal{P}_3$ and hence $L = 0$), so $Q_B Q_C > 0$, and moreover
 \begin{equation}\label{eq:reg1-iff}
 L - Q_B Q_C = (1 - Q_A) - (1 - Q_B)(1 - Q_C) = r_A^2 - r_B^2 r_C^2 \ge 0
 \end{equation}
-(\code{three_qubit_regime_i_feasibility_iff_product_bloch}). Setting $\varphi = 0$, $D = 0$, $t = L/4$, $u = (Q_A - Q_B)/4$, $v = (Q_A - Q_C)/4$, and $x = \frac{1}{2}\bigl(1 + \sqrt{1 - Q_B Q_C/L}\bigr) \in [\frac{1}{2}, 1)$ satisfies $t + u = Q_C/4$, $t + v = Q_B/4$, and $x(1-x) = \frac{Q_B Q_C}{4L} = \frac{(t+u)(t+v)}{t} = \frac{Q_A}{4} + \frac{uv}{t}$. Thus $\lambda_0 = \sqrt{x}$, $\lambda_1 = \sqrt{uv/(xt)}$, $\lambda_2 = \sqrt{u/x}$, $\lambda_3 = \sqrt{v/x}$, $\lambda_4 = \sqrt{t/x}$ is normalized ($\sum \lambda_i^2 = 1$), has $D = (\lambda_1\lambda_4 - \lambda_2\lambda_3)^2 = 0$, reproduces $(Q_A,Q_B,Q_C)$, and attains $\tau_3 = L$.
+(\code{three_qubit_regime_i_feasibility_iff_product_bloch}). Setting $\varphi = 0$, $D = 0$, $t = L/4$, $u = (Q_A - Q_B)/4$, $v = (Q_A - Q_C)/4$, and $x = \frac{1}{2}\bigl(1 + \sqrt{1 - Q_B Q_C/L}\bigr) \in [\frac{1}{2}, 1)$ (with $x < 1$ because $Q_B Q_C > 0$) satisfies $t + u = Q_C/4$, $t + v = Q_B/4$, and $x(1-x) = \frac{Q_B Q_C}{4L} = \frac{(t+u)(t+v)}{t} = \frac{Q_A}{4} + \frac{uv}{t}$. Thus $\lambda_0 = \sqrt{x}$, $\lambda_1 = \sqrt{uv/(xt)}$, $\lambda_2 = \sqrt{u/x}$, $\lambda_3 = \sqrt{v/x}$, $\lambda_4 = \sqrt{t/x}$ is normalized ($\sum \lambda_i^2 = 1$), has $D = (\lambda_1\lambda_4 - \lambda_2\lambda_3)^2 = 0$, reproduces $(Q_A,Q_B,Q_C)$, and attains $\tau_3 = L$.
 
 \emph{Regime II ($r_A < r_B r_C$).} The algebraic identity~\eqref{eq:heron-factor} follows by direct expansion after substituting $r_X = 1 - 2\lambda_X$ and $Q_X = 4\lambda_X(1-\lambda_X)$ (\code{heron_higuchi_sudbery_polynomial_identity}); in particular $H^2 \ge 0$ on $\mathcal{P}_3$. Suppose for contradiction that a pure state~\eqref{eq:acin} has $\tau_3 > H$ (necessarily $\tau_3 \in (H, L]$, so $x > 0$ and $t > 0$). Normalization gives
 \begin{equation}\label{eq:norm-x}
 x(1 - x) - \frac{Q_A}{4} = x\lambda_1^2 \ge 0 \implies x \le \frac{1 + \sqrt{1 - Q_A}}{2} = \frac{1 + r_A}{2}.
 \end{equation}
-We claim first that $4uv \ge (1 + r_A)^2 D$ for all $\tau_3 \in [H, L]$, with strict inequality whenever $\tau_3 > H$. Indeed, $\frac{\partial}{\partial\tau_3}(4uv - (1+r_A)^2 D) = \frac{2r_A^2 + 2r_A + \tau_3}{8} > 0$, so it suffices to check $\tau_3 = H$. At $\tau_3 = H$, eliminating $H^2 = L^2 - 4(r_A - r_B r_C)^2$ yields the exact identity (\code{three_qubit_regime_ii_positivity_lemmas}):
+We claim first that $4uv \ge (1 + r_A)^2 D$ for all $\tau_3 \in [H, L]$, with strict inequality whenever $\tau_3 > H$. Indeed, $\frac{\partial}{\partial\tau_3}(4uv - (1+r_A)^2 D) = \frac{2r_A^2 + 2r_A + \tau_3}{8} > 0$ for all $\tau_3 > 0$ (hence strictly increasing on $[H, L]$), so it suffices to check $\tau_3 = H$. At $\tau_3 = H$, eliminating $H^2 = L^2 - 4(r_A - r_B r_C)^2$ yields the exact identity (\code{three_qubit_regime_ii_positivity_lemmas}):
 \begin{equation}\label{eq:4uv-D}
 8(4u_H v_H - D_H) = r_A\bigl(r_A(H + L) + 4(r_B r_C - r_A)\bigr) \ge 0,
 \end{equation}
@@ -167,12 +167,12 @@ Finally, to attain $\tau_3 = H$ when $H > 0$ in Regime~II, set $\varphi = 0$ and
 \begin{equation}\label{eq:reg2-state}
 x^* := \frac{t_H + 2\sqrt{u_H v_H D_H}}{2(t_H + D_H)} = \frac{1}{2}\!\left(1 + r_A\sqrt{\frac{L - H}{L + H}}\right) \in \left[\frac{1}{2},\,\frac{1+r_A}{2}\right],
 \end{equation}
-with $\lambda_0 = \sqrt{x^*}$, $\lambda_1 = \frac{r_A}{2}\sqrt{\frac{2H}{x^*(L+H)}}$, $\lambda_2 = \sqrt{u_H/x^*}$, $\lambda_3 = \sqrt{v_H/x^*}$, and $\lambda_4 = \sqrt{H/(4x^*)}$. Because $x^*$ is a root of~\eqref{eq:quad-x} with equality and $\sqrt{u_H v_H} - x^*\sqrt{D_H} = \frac{r_A t_H}{2\sqrt{t_H+D_H}} \ge 0$, direct substitution confirms $\sum_{i=0}^4 \lambda_i^2 = 1$, $\lambda_2\lambda_3 - \lambda_1\lambda_4 = \sqrt{D_H}$, exact reproduction of $(Q_A,Q_B,Q_C)$, and $\tau_3 = H$. (When $H = 0$, the point lies on the polygon boundary $\lambda_A = \lambda_B + \lambda_C$, attained by the generalized $W$-class state $\sqrt{1-\lambda_B-\lambda_C}\ket{000} + \sqrt{\lambda_B}\ket{110} + \sqrt{\lambda_C}\ket{101}$ with $\tau_3 = 0$.) Because $L^2 - H^2 = 4(r_A - r_B r_C)^2$ vanishes to second order on $r_A = r_B r_C$, the two branches join $C^1$-smoothly.
+with $\lambda_0 = \sqrt{x^*}$, $\lambda_1 = \frac{r_A}{2}\sqrt{\frac{2H}{x^*(L+H)}}$, $\lambda_2 = \sqrt{u_H/x^*}$, $\lambda_3 = \sqrt{v_H/x^*}$, and $\lambda_4 = \sqrt{H/(4x^*)}$. Because $x^*$ is a root of~\eqref{eq:quad-x} with equality and $\sqrt{u_H v_H} - x^*\sqrt{D_H} = \frac{r_A t_H}{2\sqrt{t_H+D_H}} \ge 0$, direct substitution confirms $\sum_{i=0}^4 \lambda_i^2 = 1$, $\lambda_2\lambda_3 - \lambda_1\lambda_4 = \sqrt{D_H}$, exact reproduction of $(Q_A,Q_B,Q_C)$, and $\tau_3 = H$. (When $H = 0$, the point lies on the polygon boundary $\lambda_A = \lambda_B + \lambda_C$, attained by the generalized $W$-class state $\sqrt{1-\lambda_B-\lambda_C}\ket{000} + \sqrt{\lambda_B}\ket{110} + \sqrt{\lambda_C}\ket{101}$ with $\tau_3 = 0$.) Because $L^2 - H^2 = 4(r_A - r_B r_C)^2$ vanishes to second order on $r_A = r_B r_C$, dividing $\nabla(L^2 - H^2)$ by $L + H = 2L$ shows that the two branches join $C^1$-smoothly across the relative interior $L > 0$ of the transition surface (and continuously at $L = H = 0$).
 \end{proof}
 
 \section{Nonlinear \texorpdfstring{$n$}{n}-Qubit Polygon Deficits, Critical Exponent \texorpdfstring{$q^* = 2$}{q*=2}, and the \texorpdfstring{All-$(n,k)$}{All-(n,k)} Dicke Frontier}\label{sec:dicke}
 
-For $n \ge 3$ qubits, the Higuchi--Sudbery--Szulc polytope $\mathcal{P}_n$ is defined by $0 \le \lambda_k \le \frac{1}{2}$ and $\lambda_k \le \sum_{j\neq k}\lambda_j$ for all $k\in[n]$~\cite{HSS2003}. Define the symmetric Dicke state with $k$ excitations ($1\le k\le n-1$) as $\ket{D_n^k} := \binom{n}{k}^{-1/2}\sum_{\abs{x}=k}\ket{x}$ (so $\ket{D_n^1} = \ket{W_n}$). Pairwise concurrence of symmetric multi-qubit states was analyzed by Wang and M{\o}lmer~\cite{WM2002} and Stockton et al.~\cite{Stockton2003}; here we establish the exact rationalized closed form, monotonicity, half-filling collapse, and its comparison with the $n$-qubit polygon deficits and critical concurrence exponent.
+For $n \ge 3$ qubits, the Higuchi--Sudbery--Szulc polytope $\mathcal{P}_n$ is defined by $0 \le \lambda_k \le \frac{1}{2}$ and $\lambda_k \le \sum_{j\neq k}\lambda_j$ for all $k\in[n]$~\cite{HSS2003}. Entanglement polygon inequalities for squared and linear single-qubit concurrences ($C_{k|\bar{k}}^2 \le \sum_{j\neq k} C_{j|\bar{j}}^2$ and $C_{k|\bar{k}} \le \sum_{j\neq k} C_{j|\bar{j}}$) were established by Zhu and Fei~\cite{ZhuFei2015} and Qian, Alonso, and Eberly~\cite{QAE2018}, while pairwise concurrence of symmetric Dicke states $\ket{D_n^k} := \binom{n}{k}^{-1/2}\sum_{\abs{x}=k}\ket{x}$ ($1\le k\le n-1$, with $\ket{D_n^1} = \ket{W_n}$) and their half-filling value $\frac{1}{n-1}$ were analyzed by Wang and M{\o}lmer~\cite{WM2002} and Stockton et al.~\cite{Stockton2003}. Here we strengthen the polygon inequalities with exact quadratic and linear superadditivity deficits, determine the exact critical positive exponent $q^* = 2$, and establish the rationalized monotone Dicke formula and residual multipartite tangle fraction.
 
 \begin{theorem}[Polygon Deficits, Critical Exponent $q^*=2$, and All-$(n,k)$ Dicke Frontier]\label{thm:polygon-dicke}
 Let $n \ge 3$.
@@ -186,7 +186,7 @@ Let $n \ge 3$.
         \end{cases}
     \end{equation}
 
-    \item[\textnormal{(b)}] \emph{Exact critical concurrence exponent $q^* = 2$.} The single-site concurrence subadditivity inequality $C_{k|\bar{k}}^q \le \sum_{j\neq k} C_{j|\bar{j}}^q$ holds for all pure $n$-qubit states if and only if $q \le 2$. Specifically, for every real $q > 2$, the pure star-perturbation state
+    \item[\textnormal{(b)}] \emph{Exact critical concurrence exponent $q^* = 2$.} For real $q > 0$, the single-site concurrence subadditivity inequality $C_{k|\bar{k}}^q \le \sum_{j\neq k} C_{j|\bar{j}}^q$ holds for all pure $n$-qubit states if and only if $0 < q \le 2$ (with $q=0$ also holding under $0^0 := 0$ or $0^0 := 1$, whereas every $q < 0$ fails even on states with strictly positive concurrences). Specifically, for every real $q > 2$, the pure star-perturbation state
     \begin{equation}\label{eq:star-state}
         \ket{\psi_{n,\epsilon}} := \sqrt{1 - \epsilon}\,\ket{0}^{\otimes n} + \sqrt{\frac{\epsilon}{n - 1}}\sum_{j=2}^n \ket{1_1 1_j}, \qquad 0 < \epsilon < \frac{1}{2},
     \end{equation}
@@ -212,7 +212,7 @@ Let $n \ge 3$.
 \]
 has $S - \lambda_k \ge 0$ (by $\mathcal{P}_n$), $1 - S - \lambda_k \ge 1 - 2S \ge 0$, and $4(S^2 - T_2) = 8\sum_{i<j,\,i,j\neq k}\lambda_i\lambda_j \ge 0$. If $S > \frac{1}{2}$, then $\lambda_j \le \frac{1}{2}$ implies $Q_j = 4\lambda_j(1-\lambda_j) \ge 2\lambda_j$ for each $j\neq k$, while $Q_k \le 1$, whence $\sum_{j\neq k} Q_j - Q_k \ge 2S - 1 > 0$ (\code{higuchi_sudbery_linear_deficit_large_sum}).
 
-\textbf{Part (b).} Part~(a) proves $C_{k|\bar{k}}^2 \le \sum_{j\neq k} C_{j|\bar{j}}^2$. For $0 < q \le 2$, concavity of $t \mapsto t^{q/2}$ on $[0,\infty)$ (with $0^{q/2}=0$) yields subadditivity $(a + b)^{q/2} \le a^{q/2} + b^{q/2}$, so $C_{k|\bar{k}}^q \le (\sum_{j\neq k} C_{j|\bar{j}}^2)^{q/2} \le \sum_{j\neq k} C_{j|\bar{j}}^q$; for $q \le 0$ the bound is trivial on positive entries. Conversely, for $\ket{\psi_{n,\epsilon}}$ in~\eqref{eq:star-state}, direct partial trace gives $\rho_1 = \operatorname{diag}(1-\epsilon,\epsilon)$ and $\rho_j = \operatorname{diag}(1-\frac{\epsilon}{n-1},\frac{\epsilon}{n-1})$ for $j=2,\dots,n$. Thus $C_{1|\bar{1}}^2 = 4\epsilon(1-\epsilon)$ and $C_{j|\bar{j}}^2 = 4\frac{\epsilon}{n-1}(1 - \frac{\epsilon}{n-1})$, giving
+\textbf{Part (b).} Part~(a) proves $C_{k|\bar{k}}^2 \le \sum_{j\neq k} C_{j|\bar{j}}^2$. For $0 < q \le 2$, concavity of $t \mapsto t^{q/2}$ on $[0,\infty)$ (with $0^{q/2}=0$) yields subadditivity $(a + b)^{q/2} \le a^{q/2} + b^{q/2}$, so $C_{k|\bar{k}}^q \le (\sum_{j\neq k} C_{j|\bar{j}}^2)^{q/2} \le \sum_{j\neq k} C_{j|\bar{j}}^q$ (and at $q=0$, any $C_{k|\bar{k}}>0$ forces at least one $C_{j|\bar{j}}>0$ by Part~(a)). By contrast, every $q < 0$ is undefined on product states and fails even on strictly positive spectra: taking $(\lambda_1,\lambda_2,\lambda_3,\dots,\lambda_n) = (\tfrac{1}{4},\tfrac{1}{4},\epsilon,\tfrac{1}{4},\dots,\tfrac{1}{4})\in\mathcal{P}_n$ with $0 < \epsilon < \tfrac{1}{4}$ yields $C_{3|\bar{3}}^q = (4\epsilon(1-\epsilon))^{q/2} \to +\infty$ as $\epsilon\to 0^+$ while $\sum_{j\neq 3} C_{j|\bar{j}}^q = (n-1)(3/4)^{q/2}$ remains finite. Conversely, for $q > 2$ and $\ket{\psi_{n,\epsilon}}$ in~\eqref{eq:star-state}, direct partial trace gives $\rho_1 = \operatorname{diag}(1-\epsilon,\epsilon)$ and $\rho_j = \operatorname{diag}(1-\frac{\epsilon}{n-1},\frac{\epsilon}{n-1})$ for $j=2,\dots,n$. Thus $C_{1|\bar{1}}^2 = 4\epsilon(1-\epsilon)$ and $C_{j|\bar{j}}^2 = 4\frac{\epsilon}{n-1}(1 - \frac{\epsilon}{n-1})$, giving
 \[
 \frac{C_{1|\bar{1}}^q}{\sum_{j=2}^n C_{j|\bar{j}}^q} = (n-1)^{q/2 - 1}\left(\frac{1-\epsilon}{1-\epsilon/(n-1)}\right)^{q/2} \xrightarrow{\epsilon\to 0^+} (n-1)^{q/2 - 1} > 1 \qquad (\forall\, q > 2).
 \]
@@ -290,13 +290,13 @@ Using purity symmetry $A_{n-k} = A_k$ and $A_0 = 1$, each bound is a single posi
 Substituting each purity floor into $E_m = \frac{d^m}{d^m-1}(1 - P_m)$ yields the stated Scott ceilings directly: $\frac{64}{63}\cdot\frac{219}{224} = \frac{146}{147}$ for $(12,2)$ and $\frac{729}{728}\cdot\frac{6224}{6237} = \frac{7002}{7007}$ for $(12,3)$.
 \end{proof}
 
-\begin{remark}\label{rem:scott-arithmetic}
-Notice how concise the reduced Scott ceilings are: $E_2(4,2) \le \frac{8}{9}$, $E_4(8,2) \le \frac{512}{525}$, $E_4(8,3) \le \frac{174}{175}$, $E_4(9,2) \le \frac{104}{105}$, $E_5(10,2) \le \frac{640}{651}$, $E_6(12,2) \le \frac{146}{147}$, and $E_6(12,3) \le \frac{7002}{7007}$. Notice also that $\mathrm{AME}(7,2)$ is known not to exist by a specialized parity/Bloch-length argument~\cite{HGS2017}; our LP audit confirms that the averaged $(S_r, W_j, T_k)$ linear constraints alone remain feasible at $P_3 = \frac{1}{8}$ for $n=7,d=2$, cleanly delineating the power of pure averaged shadow duals from higher-order parity obstructions.
+\begin{remark}[Prior-Art Delineation and Scope of Averaged Shadow Duals]\label{rem:scott-arithmetic}
+To distinguish prior AME non-existence results from the new certificates in Theorem~\ref{thm:shadow-duals}: non-existence of $\mathrm{AME}(4,2)$ and its tight bound $E_2 \le \frac{8}{9}$ are due to Higuchi and Sudbery~\cite{HS2000}; non-existence of qubit $\mathrm{AME}(n,2)$ for $n\in\{8,9,10,12\}$ and numerical/LP shadow bounds on $E_m$ go back to Rains~\cite{Rains1999} and Scott~\cite{Scott2004}; and qudit shadow/MacWilliams non-existence bounds for $\mathrm{AME}(8,3)$ and $\mathrm{AME}(12,3)$ were established by Huber, Eltschka, Siewert, and G\"uhne~\cite{HESG2018}. Our contribution in Theorem~\ref{thm:shadow-duals} is to provide explicit, minimal-support positive rational dual certificates—including the unified parametric $d\in\{2,3\}$ formula~\eqref{eq:n8-bound} for $n=8$—yielding unconditional closed-form purity floors $P_{\lfloor n/2\rfloor}$ and reduced Scott ceilings $E_2(4,2) \le \frac{8}{9}$, $E_4(8,2) \le \frac{512}{525}$, $E_4(8,3) \le \frac{174}{175}$, $E_4(9,2) \le \frac{104}{105}$, $E_5(10,2) \le \frac{640}{651}$, $E_6(12,2) \le \frac{146}{147}$, and $E_6(12,3) \le \frac{7002}{7007}$ valid over \emph{all} pure states without assuming $k$-uniformity, mechanically checked in Lean~4. Notice also that $\mathrm{AME}(7,2)$ is ruled out by a specialized parity/Bloch-length obstruction~\cite{HGS2017}; our exact SymPy check confirms that the averaged $(S_r, W_j, T_k)$ linear constraints alone remain nonnegative at $P_k = 2^{-k}$ ($k\le 3$) for $(n,d)=(7,2)$, cleanly separating averaged shadow duals from higher-order parity obstructions.
 \end{remark}
 
 \section{Swap-Shadow Proof of All-Dimension Tsallis-2 Triangle Inequalities and the \texorpdfstring{$(P_1, P_2)$}{(P1,P2)} Purity Envelope}\label{sec:tsallis-triangle}
 
-While Audenaert~\cite{Audenaert2007} established subadditivity of Tsallis-$q$ entropies for all $q > 1$ via Schatten-norm interpolation, at $q = 2$ both subadditivity and the Araki--Lieb triangle inequality admit a transparent two-line operator proof with exact nonnegative remainders, unlocking universal all-dimension $I$-concurrence~\cite{Rungta2001} and Scott-hierarchy bounds.
+While Audenaert~\cite{Audenaert2007} established subadditivity of Tsallis-$q$ entropies for all $q > 1$ via Schatten-norm interpolation, and Yang, Yang, and Luo~\cite{YYL2022} established qudit entanglement polygon inequalities, at $q = 2$ both subadditivity and the Araki--Lieb triangle inequality admit a transparent two-line operator proof with exact nonnegative remainders, unlocking the all-dimension $I$-concurrence~\cite{Rungta2001} polygon, the piecewise $(P_1,P_2)$ purity floor, and Scott's $E_k$-vs.-$E_1$ hierarchy simultaneously.
 
 \begin{theorem}[All-Dimension Tsallis-2 Triangle Inequalities, $I$-Concurrence Polygon, and $(P_1,P_2)$ Envelope]\label{thm:tsallis-triangle}
 Let $\rho_{AB}$ be any density operator on $\mathbb{C}^{d_A}\otimes\mathbb{C}^{d_B}$ ($d_A,d_B\ge 2$).
@@ -473,7 +473,7 @@ Let $\rho_{ABC}$ be any density operator on $\mathbb{C}^{d_A}\otimes\mathbb{C}^{
             I_3^{(2)}(\rho_{ABC}^*) &= 2 I_2(A:C) = 2\left(1 - \frac{1}{r}\right)\left(1 - \frac{1}{d_C}\right), \nonumber\\
             \Delta_{\mathrm{SSA}}(A:C\vert B) &= -\frac{1}{2} I_3^{(2)} = -\left(1 - \frac{1}{r}\right)\left(1 - \frac{1}{d_C}\right) < 0, \label{eq:ssa-sat}
         \end{align}
-        yielding $\Delta_{\mathrm{SSA}} = -\frac{1}{4}$ for three qubits ($r = d_C = 2$) and $-\frac{4}{9}$ for three qutrits ($r = d_C = 3$).
+        yielding $\Delta_{\mathrm{SSA}} = -\frac{1}{4}$ for three qubits ($r = d_C = 2$, recovering the Petz--Virosztek counterexample~\cite{PV2015} as an exact global optimizer against $-\frac{1}{2}I_3^{(2)}$) and $-\frac{4}{9}$ for three qutrits ($r = d_C = 3$).
     \end{itemize}
     Thus any observed violation $\Delta_{\mathrm{SSA}}(A:C\vert B) < 0$ is a basis-independent, all-dimension two-copy witness certifying simultaneously that $\rho_{ABC}$ is strictly mixed and entangled across the $B\vert AC$ bipartition.
 \end{enumerate}
@@ -507,7 +507,7 @@ Direct substitution yields~\eqref{eq:ssa-sat} identically (\code{tsallis2_ssa_be
 
 \section{Formal Verification Traceability and Disclosure}\label{sec:verification}
 
-All 26 Lean~4.36.0 theorems compile cleanly with \code{-DwarningAsError=true}, zero \code{sorry}, zero external library dependencies (zero Mathlib), and depend solely on the three Lean core axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}), audited one-to-one in \code{lean/AuditAxioms.lean}. Independently, \code{scripts/verify_quantum_marginal_monogamy.py} passes a strict AST zero-float audit (\code{ZERO_FLOAT_AST_CLEAN}) and verifies all five theorems directly from explicit state vectors, reduced density matrices, Wootters spin-flipped matrices, Pauli tensors, and $64\times 64$ two-copy swap-projector operators.
+All 26 Lean~4.36.0 theorems compile cleanly with \code{-DwarningAsError=true}, zero \code{sorry}, zero external library dependencies (zero Mathlib), and depend solely on the three Lean core axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}), audited one-to-one in \code{lean/AuditAxioms.lean}. Specifically, the standalone \code{Int}-based Lean library mechanically formalizes all exact polynomial identities, dual linear-combination certificates, and finite-list structural inductions, while Hilbert-space matrix, state-vector, Wootters spin-flip, Pauli tensor, and $64\times 64$ two-copy swap-projector operator semantics are independently verified in \code{scripts/verify_quantum_marginal_monogamy.py} under a strict AST zero-float audit (\code{ZERO_FLOAT_AST_CLEAN}).
 
 \begin{table}[ht]
 \centering
@@ -546,14 +546,14 @@ Thm.~\ref{thm:tsallis-triangle} &
 \code{universal_i_concurrence_polygon_all_n_d},
 \code{piecewise_P1_P2_purity_envelope_crossover},
 \code{scott_hierarchy_Ek_vs_E1_ceiling} &
-\code{verify_theorem_5_1}: explicit two-copy swap-projector traces on $(\mathbb{C}^2\otimes\mathbb{C}^3)^{\otimes 2}$, pure qubit--qutrit--qubit conservation, and crossover $P_1^*=\frac{d+1}{2d}$. \\[4pt]
+\code{verify_theorem_5_1}: explicit two-copy swap-projector traces on $(\mathbb{C}^2\otimes\mathbb{C}^2)^{\otimes 2}$ and $(\mathbb{C}^2\otimes\mathbb{C}^3)^{\otimes 2}$, pure qubit--qutrit--qubit conservation, crossover $P_1^*=\frac{d+1}{2d}$, and Scott $E_2\le\tfrac{4}{3}E_1$. \\[4pt]
 Thm.~\ref{thm:tripartite-witness} &
 \code{tripartite_tsallis2_polygamy_and_two_sided_envelope},
 \code{tripartite_I3_purification_symmetry},
 \code{tsallis2_ssa_swap_factorization_and_lower_bound},
 \code{tsallis2_ssa_separable_cut_nonnegativity},
 \code{tsallis2_ssa_bell_mixed_exact_saturation} &
-\code{verify_theorem_6_1}: explicit $64\times 64$ two-copy swap operators on 3-qubit states, $B\vert AC$-separable entangled-$AC$ witness check, $\ket{HS_4}/\ket{\mathrm{GHZ}_4}$ purification symmetry, and $27\times 27$ 3-qutrit saturation ($\Delta_{\mathrm{SSA}}=-\tfrac{4}{9}$). \\
+\code{verify_theorem_6_1}: explicit $64\times 64$ two-copy swap operators on 3-qubit states, 4-term $B\vert AC$-separable witness sum ($\Delta_{\mathrm{SSA}}=\tfrac{5}{9}$), $\ket{HS_4}/\ket{\mathrm{GHZ}_4}$ purification, asymmetric $(2,3,2)$ and $27\times 27$ 3-qutrit saturation ($\Delta_{\mathrm{SSA}}=-\tfrac{1}{4},-\tfrac{4}{9}$). \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -561,7 +561,7 @@ Thm.~\ref{thm:tripartite-witness} &
 \paragraph{AI Assistance Disclosure.}
 This work was produced with the assistance of Google Antigravity, which aided in symbolic algebra exploration, adversarial falsification, Lean~4 formal proof engineering, zero-float SymPy verification scripting, and LaTeX manuscript preparation. Every mathematical proof, formal Lean~4 certificate, and symbolic check has been independently verified against machine-checked compilers and test suites.
 
-\begin{thebibliography}{18}
+\begin{thebibliography}{21}
 
 \bibitem{Acin2000}
 A.~Ac\'in, A.~Andrianov, L.~Costa, E.~Jan\'e, J.~I.~Latorre, and R.~Tarrach,
@@ -623,6 +623,11 @@ D.~Petz and D.~Virosztek,
 \textit{Some inequalities for quantum Tsallis entropy related to the strong subadditivity},
 Math.\ Inequal.\ Appl.\ \textbf{18}, 555--568 (2015).
 
+\bibitem{QAE2018}
+X.-F.~Qian, M.~A.~Alonso, and J.~H.~Eberly,
+\textit{Entanglement polygon inequality in qubit systems},
+New J.\ Phys.\ \textbf{20}, 063012 (2018).
+
 \bibitem{Rains1999}
 E.~M.~Rains,
 \textit{Quantum shadow enumerators},
@@ -652,6 +657,16 @@ Phys.\ Rev.\ A \textbf{67}, 022112 (2003).
 X.~Wang and K.~M{\o}lmer,
 \textit{Pairwise entanglement in symmetric multi-qubit systems},
 Eur.\ Phys.\ J.\ D \textbf{18}, 385--391 (2002).
+
+\bibitem{YYL2022}
+X.~Yang, Y.-H.~Yang, and M.-X.~Luo,
+\textit{Entanglement polygon inequality in qudit systems},
+Phys.\ Rev.\ A \textbf{105}, 062402 (2022).
+
+\bibitem{ZhuFei2015}
+X.-N.~Zhu and S.-M.~Fei,
+\textit{Generalized monogamy relations of concurrence for $N$-qubit systems},
+Phys.\ Rev.\ A \textbf{92}, 062345 (2015).
 
 \end{thebibliography}
 

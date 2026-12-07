@@ -40,7 +40,8 @@ theorem three_qubit_midpoint_and_tangle_duality
     (caAB2 + caAC2 + caBC2) - (cAB2 + cAC2 + cBC2) = 3 * tau3 := by
   omega
 
-/-- Theorem 2.1(b): Exact Acín canonical marginal identities and universal linear-polygon ceiling. -/
+/-- Theorem 2.1(b): Exact Acín canonical marginal identities and universal linear-polygon ceiling.
+    Note: only `c ≤ s` (corresponding to `cos φ ≤ 1`) is needed to guarantee `0 ≤ D`. -/
 theorem three_qubit_acin_marginal_and_polygon_identities
     (l0 l1 l2 l3 l4 c s : Int)
     (hl1 : 0 ≤ l1) (hl2 : 0 ≤ l2) (hl3 : 0 ≤ l3) (hl4 : 0 ≤ l4)
@@ -293,9 +294,10 @@ theorem concurrence_exponent_critical_threshold
     Int.mul_pos hcoeff hbracket
   exact ⟨by omega, by omega⟩
 
-/-- Theorem 3.1(d): Exact rationalized all-(n,k) Dicke concurrence identity and W_n maximizer. -/
+/-- Theorem 3.1(d): Exact rationalized all-(n,k) Dicke concurrence identity and W_n maximizer
+    (valid for all n ≥ 2 and 1 ≤ k ≤ n - 1). -/
 theorem dicke_state_concurrence_rationalization_and_monotone
-    (n k r : Int) (hn : 3 ≤ n) (hk1 : 1 ≤ k) (hkn : k ≤ n - 1)
+    (n k r : Int) (hk1 : 1 ≤ k) (hkn : k ≤ n - 1)
     (hr_nonneg : 0 ≤ r) (hr_sq : r ^ 2 = k * (n - k) * (k * (n - k) - (n - 1))) :
     let u := k * (n - k)
     u - (n - 1) = (k - 1) * (n - 1 - k) ∧
@@ -383,18 +385,6 @@ theorem shadow_dual_n9_d2
     (hW3 : 0 ≤ -84 + 56 * A1 - 28 * A2 + 8 * A3)
     (hT3 : 0 ≤ 8 * A3 - 84) :
     9 ≤ A4 := by
-  -- 28*S8 + 21*W2 + 13*W3 + 8*T3? Let's check exact coefficients!
-  -- S8_n9 = sum_{k=0}^9 A_k K_8(k;9): K_8(0)=9, K_8(1)=-7, K_8(2)=5, K_8(3)=-3, K_8(4)=1!
-  -- By purity A_{9-k}=A_k: S8 = 18 - 14 A1 + 10 A2 - 6 A3 + 2 A4.
-  -- W2 = C(9,2) - 8*2*A1 + 4*A2 = 36 - 16 A1 + 4 A2.
-  -- W3 = -C(9,3) + C(8,2)*2*A1 - 7*4*A2 + 8*A3 = -84 + 56 A1 - 28 A2 + 8 A3.
-  -- T3 = 8*A3 - 84 (since C(9,3)=84, A3 >= 84/8).
-  -- Combo: 28*S8 + 21*W2 + 13*W3 + 8*T3:
-  --   A1: -392 - 336 + 728 = 0
-  --   A2: +280 + 84 - 364 = 0
-  --   A3: -168 + 104 + 64 = 0
-  --   A4: +56
-  --   const: 504 + 756 - 1092 - 672 = -504 = -56 * 9!
   have hid :
       56 * (A4 - 9)
         = 28 * (18 - 14 * A1 + 10 * A2 - 6 * A3 + 2 * A4)
@@ -414,18 +404,6 @@ theorem shadow_dual_n10_d2
     (hW3 : 0 ≤ -120 + 72 * A1 - 32 * A2 + 8 * A3)
     (hT3 : 0 ≤ 8 * A3 - 120) :
     12 ≤ A5 := by
-  -- Note: for n=10, K_10(k;10) = (-1)^k, so S10 = 2 - 2A1 + 2A2 - 2A3 + 2A4 - A5!
-  -- Wait: K_10(5;10) = (-1)^5 = -1! Check!
-  -- K_8(k;10): k=0:45, k=1:-27, k=2:13, k=3:-3, k=4:-3, k=5:5 -> S8 = 90 - 54A1 + 26A2 - 6A3 - 6A4 + 5A5!
-  -- Wait: check sign of A5 in 18*S10 + 6*S8: -18 + 30 = +12!
-  -- Check coeffs of 18*S10 + 6*S8 + 8*W2 + 7*W3 + 2*T3:
-  --   A4: 36 - 36 = 0
-  --   A3: -36 - 36 + 56 + 16 = 0
-  --   A2: 36 + 156 + 32 - 224 = 0
-  --   A1: -36 - 324 - 144 + 504 = 0
-  --   A5: -18 + 30 = +12
-  --   const: 36 + 540 + 360 - 840 - 240 = -144 = -12 * 12!
-  -- Hence 12*(A5 - 12) >= 0 => A5 >= 12 => P5 = A5/252 >= 12/252 = 1/21!
   have hid :
       12 * (A5 - 12)
         = 18 * (2 - 2 * A1 + 2 * A2 - 2 * A3 + 2 * A4 - A5)
@@ -437,7 +415,7 @@ theorem shadow_dual_n10_d2
   omega
 
 /-- Theorem 4.1(e): Unconditional positive shadow-dual certificate for n = 12, d = 2
-    proving P_6 >= 5/224 > 1/64 (disproving AME(12,2)). -/
+    proving P_6 >= 5/224 > 1/64 (E_6 <= 146/147, disproving AME(12,2)). -/
 theorem shadow_dual_n12_d2
     (A1 A2 A3 A4 A5 A6 : Int)
     (hS8 : 0 ≤ 990 - 330 * A1 + 30 * A2 + 54 * A3 - 34 * A4 - 10 * A5 + 15 * A6)
@@ -459,7 +437,7 @@ theorem shadow_dual_n12_d2
   omega
 
 /-- Theorem 4.1(f): Unconditional positive shadow-dual certificate for n = 12, d = 3
-    proving P_6 >= 13/6237 > 1/729 (disproving AME(12,3)). -/
+    proving P_6 >= 13/6237 > 1/729 (E_6 <= 7002/7007, disproving AME(12,3)). -/
 theorem shadow_dual_n12_d3
     (A1 A2 A3 A4 A5 A6 : Int)
     (hS12 : 0 ≤ 2 - 2 * A1 + 2 * A2 - 2 * A3 + 2 * A4 - 2 * A5 + A6)
@@ -469,20 +447,6 @@ theorem shadow_dual_n12_d3
     (hW5 : 0 ≤ -792 + 990 * A1 - 1080 * A2 + 972 * A3 - 648 * A4 + 243 * A5)
     (hT5 : 0 ≤ 243 * A5 - 792) :
     52 ≤ 27 * A6 := by
-  -- Exact A6 = 924*P6 >= 924 * 13 / 6237 = 52/27!
-  -- Check combo: 4455*S12 + 240*W2 + 204*W3 + 82*W4 + 24*W5 + 12*T5? Let's check coefficients!
-  -- A5: -8910 + 5832 + 2916 = -162? Wait: 38/55 * 4455 = 3078, and T5 = A5 - 792/243 = (243*A5 - 792)/243,
-  -- so 3078/243 = 38/3! Multiply everything by 3 to clear 3!
-  -- Wait: 4455/165 = 27! Let's check exact GCD of (4455, 240, 204, 82, 24, 3078/243):
-  -- 4455*3 = 13365, 240*3 = 720, 204*3 = 612, 82*3 = 246, 24*3 = 72, 38!
-  -- Check A5: -2*13365 + 72*243 + 38*243 = -26730 + 110*243 = -26730 + 26730 = 0!
-  -- Check A4: 2*13365 + 246*81 - 72*648 = 26730 + 19926 - 46656 = 0!
-  -- Check A3: -2*13365 + 612*27 - 246*243 + 72*972 = -26730 + 16524 - 59778 + 69984 = 0!
-  -- Check A2: 2*13365 + 720*9 - 612*90 + 246*405 - 72*1080 = 26730 + 6480 - 55080 + 99630 - 77760 = 0!
-  -- Check A1: -2*13365 - 720*33 + 612*165 - 246*495 + 72*990 = -26730 - 23760 + 100980 - 121770 + 71280 = 0!
-  -- Check A6: 13365 = 495 * 27!
-  -- Check const: 2*13365 + 720*66 - 612*220 + 246*495 - 72*792 - 38*792
-  --            = 26730 + 47520 - 134640 + 121770 - 87120 = -25740 = -495 * 52!
   have hid :
       495 * (27 * A6 - 52)
         = 13365 * (2 - 2 * A1 + 2 * A2 - 2 * A3 + 2 * A4 - 2 * A5 + A6)
@@ -513,23 +477,38 @@ theorem tsallis2_triangle_from_swap_shadows
   omega
 
 /-- Theorem 5.1(b): Universal all-(n,d) I-concurrence-squared polygon inequality
-    derived by induction from Tsallis-2 subadditivity and pure-state symmetry. -/
+    derived by structural list induction from pairwise Tsallis-2 subadditivity and pure-state symmetry. -/
 def sumList : List Int → Int
   | [] => 0
   | x :: xs => x + sumList xs
 
-theorem universal_i_concurrence_polygon_all_n_d
-    (sK : Int) (rest : List Int)
-    (hsub : sK ≤ sumList rest) :
-    2 * sK ≤ sumList (rest.map (fun x => 2 * x)) := by
-  have hmap : ∀ (l : List Int), sumList (l.map (fun x => 2 * x)) = 2 * sumList l := by
+private theorem subadditivity_list_induction {α : Type}
+    (S : List α → Int) (h_nil : S [] = 0)
+    (h_pair : ∀ (x : α) (xs : List α), S (x :: xs) ≤ S [x] + S xs) :
+    ∀ (l : List α), S l ≤ sumList (l.map (fun x => S [x]))
+  | [] => by simp [sumList, h_nil]
+  | x :: xs => by
+    simp only [List.map, sumList]
+    have hstep := h_pair x xs
+    have ih := subadditivity_list_induction S h_nil h_pair xs
+    omega
+
+theorem universal_i_concurrence_polygon_all_n_d {α : Type}
+    (S : List α → Int) (k : α) (rest : List α)
+    (h_nil : S [] = 0)
+    (h_pair : ∀ (x : α) (xs : List α), S (x :: xs) ≤ S [x] + S xs)
+    (h_pure : S [k] = S rest) :
+    2 * S [k] ≤ sumList (rest.map (fun x => 2 * S [x])) := by
+  have hind : S rest ≤ sumList (rest.map (fun x => S [x])) :=
+    subadditivity_list_induction S h_nil h_pair rest
+  have hmap : ∀ (l : List α), sumList (l.map (fun x => 2 * S [x])) = 2 * sumList (l.map (fun x => S [x])) := by
     intro l
     induction l with
     | nil => rfl
     | cons x xs ih =>
       simp only [List.map, sumList]
       omega
-  rw [hmap]
+  rw [hmap, h_pure]
   omega
 
 /-- Theorem 5.1(c): Exact piecewise universal (P_1, P_2) purity envelope with sharp crossover
@@ -558,21 +537,27 @@ theorem piecewise_P1_P2_purity_envelope_crossover
     have hm : 0 ≤ (d - 1) * (2 * d * P1 - (d + 1) * s) := Int.mul_nonneg (by omega) (by omega)
     omega
 
-/-- Theorem 5.1(d): Exact Scott E_k-vs.-E_1 entanglement hierarchy from k-fold Tsallis-2 subadditivity. -/
-theorem scott_hierarchy_Ek_vs_E1_ceiling
-    (d k dk s P1 Pk : Int)
+/-- Theorem 5.1(d): Exact Scott E_k-vs.-E_1 entanglement hierarchy derived by structural
+    list induction from pairwise Tsallis-2 subadditivity over any k-subset. -/
+theorem scott_hierarchy_Ek_vs_E1_ceiling {α : Type}
+    (S : List α → Int) (subset : List α) (d dk s1 : Int)
     (hd : 2 ≤ d) (hdk_eq : dk = d * (dk / d)) (hdk_pos : 0 < dk / d)
-    (hsub : s - Pk ≤ k * (s - P1)) :
-    let E1_num := d * (s - P1)
-    let Ek_num := dk * (s - Pk)
-    Ek_num ≤ k * (dk / d) * E1_num := by
+    (h_nil : S [] = 0)
+    (h_pair : ∀ (x : α) (xs : List α), S (x :: xs) ≤ S [x] + S xs)
+    (h_avg : sumList (subset.map (fun x => S [x])) ≤ (subset.length : Int) * s1) :
+    let E1_num := d * s1
+    let Ek_num := dk * S subset
+    Ek_num ≤ (subset.length : Int) * (dk / d) * E1_num := by
   intro E1_num Ek_num
-  have hmul : (dk / d) * (s - Pk) ≤ (dk / d) * (k * (s - P1)) :=
+  have hind : S subset ≤ sumList (subset.map (fun x => S [x])) :=
+    subadditivity_list_induction S h_nil h_pair subset
+  have hsub : S subset ≤ (subset.length : Int) * s1 := by omega
+  have hmul : (dk / d) * S subset ≤ (dk / d) * ((subset.length : Int) * s1) :=
     Int.mul_le_mul_of_nonneg_left hsub (by omega)
-  have hd_mul : d * ((dk / d) * (s - Pk)) ≤ d * ((dk / d) * (k * (s - P1))) :=
+  have hd_mul : d * ((dk / d) * S subset) ≤ d * ((dk / d) * ((subset.length : Int) * s1)) :=
     Int.mul_le_mul_of_nonneg_left hmul (by omega)
-  have hL : Ek_num = d * ((dk / d) * (s - Pk)) := by grind
-  have hR : k * (dk / d) * E1_num = d * ((dk / d) * (k * (s - P1))) := by grind
+  have hL : Ek_num = d * ((dk / d) * S subset) := by grind
+  have hR : (subset.length : Int) * (dk / d) * E1_num = d * ((dk / d) * ((subset.length : Int) * s1)) := by grind
   omega
 
 /-! ### Section 6: Universal Tripartite Tsallis-2 Polygamy, Purification Symmetry, & B|AC Witness -/
@@ -594,8 +579,8 @@ theorem tripartite_tsallis2_polygamy_and_two_sided_envelope
     I3 ≤ 2 * I_BC ∧ I3 ≤ 2 * I_AC ∧ I3 ≤ 2 * I_AB := by
   omega
 
-/-- Theorem 6.1(b): Exact purification symmetry I_3^(2)(rho_ABC) = (1/2)*S_4(|psi>_{ABCD})
-    and vanishing on the Higuchi-Sudbery 4-qubit state |HS_4>. -/
+/-- Theorem 6.1(b): Exact S_4 purification symmetry I_3^(2)(rho_ABC) = (1/2)*S_4(|psi>_{ABCD}),
+    together with exact specialization to |HS_4> (I_3^(2) = 0) and |GHZ_4> (I_3^(2) = 1/2). -/
 theorem tripartite_I3_purification_symmetry
     (s pA pB pC pD pAB pAC pBC : Int) :
     let S4 := 2 * s - 2 * (pA + pB + pC + pD) + 2 * (pAB + pAC + pBC)
@@ -603,7 +588,9 @@ theorem tripartite_I3_purification_symmetry
     let I3_ABD := s - pA - pB - pD + pAB + pBC + pAC - pC
     let I3_ACD := s - pA - pC - pD + pAC + pBC + pAB - pB
     let I3_BCD := s - pB - pC - pD + pBC + pAC + pAB - pA
-    S4 = 2 * I3_ABC ∧ I3_ABC = I3_ABD ∧ I3_ABD = I3_ACD ∧ I3_ACD = I3_BCD := by
+    S4 = 2 * I3_ABC ∧ I3_ABC = I3_ABD ∧ I3_ABD = I3_ACD ∧ I3_ACD = I3_BCD ∧
+    (s = 6 → pA = 3 → pB = 3 → pC = 3 → pD = 3 → pAB = 2 → pAC = 2 → pBC = 2 → I3_ABC = 0) ∧
+    (s = 2 → pA = 1 → pB = 1 → pC = 1 → pD = 1 → pAB = 1 → pAC = 1 → pBC = 1 → 2 * I3_ABC = s) := by
   omega
 
 /-- Theorem 6.1(c): Exact swap-shadow factorization of Tsallis-2 strong subadditivity
